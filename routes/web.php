@@ -26,6 +26,7 @@ use App\Http\Controllers\PwaController;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\BookApiController;
 use App\Http\Controllers\Api\BookSuggestController;
+use App\Http\Controllers\Api\BorrowRequestApiController;
 use App\Http\Controllers\Api\ProfileApiController;
 use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SettingsApiController;
@@ -158,6 +159,16 @@ Route::match(['get', 'post'], '/return-book', [ReturnBookController::class, 'sho
 Route::match(['get', 'post'], '/confirm-return', [ConfirmReturnController::class, 'show'])->name('confirm-return');
 
 Route::match(['get', 'post'], '/requests', [RequestsController::class, 'index'])->name('requests.index');
+
+Route::post('/api/borrow-requests', [BorrowRequestApiController::class, 'store']);
+Route::get('/api/borrow-requests/my', [BorrowRequestApiController::class, 'my']);
+Route::get('/api/borrow-requests/incoming', [BorrowRequestApiController::class, 'incoming']);
+Route::post('/api/borrow-requests/{id}/approve', [BorrowRequestApiController::class, 'approve']);
+Route::post('/api/borrow-requests/{id}/reject', [BorrowRequestApiController::class, 'reject']);
+Route::post('/api/borrow-requests/{id}/cancel', [BorrowRequestApiController::class, 'cancel']);
+Route::get('/api/borrowed/my', [BorrowRequestApiController::class, 'borrowedMy']);
+Route::post('/api/return-requests', [BorrowRequestApiController::class, 'storeReturnRequest']);
+Route::post('/api/return-requests/{id}/confirm', [BorrowRequestApiController::class, 'confirmReturnRequest']);
 
 Route::match(['get', 'post'], '/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
 Route::match(['get', 'post'], '/api/notifications', [NotificationApiController::class, 'index']);

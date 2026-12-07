@@ -45,15 +45,15 @@ Legend:
 
 ## 5. Borrowing
 
-- [ ] `POST /api/borrow-requests` - Create a borrow request
-- [ ] `GET /api/borrow-requests/my` - Get requests made by the current user
-- [ ] `GET /api/borrow-requests/incoming` - Get requests received by the current user
-- [ ] `POST /api/borrow-requests/{id}/approve` - Approve a borrow request
-- [ ] `POST /api/borrow-requests/{id}/reject` - Reject a borrow request
-- [ ] `GET /api/borrowed/my` - Get books currently borrowed by the current user
-- [ ] `POST /api/return-requests` - Start a return request
-- [ ] `POST /api/return-requests/{id}/confirm` - Confirm a return
-- [ ] `POST /api/borrow-requests/{id}/cancel` - Cancel a borrow request
+- [x] `POST /api/borrow-requests` - Create a borrow request
+- [x] `GET /api/borrow-requests/my` - Get requests made by the current user
+- [x] `GET /api/borrow-requests/incoming` - Get requests received by the current user
+- [x] `POST /api/borrow-requests/{id}/approve` - Approve a borrow request
+- [x] `POST /api/borrow-requests/{id}/reject` - Reject a borrow request
+- [x] `GET /api/borrowed/my` - Get books currently borrowed by the current user
+- [x] `POST /api/return-requests` - Start a return request
+- [x] `POST /api/return-requests/{id}/confirm` - Confirm a return
+- [x] `POST /api/borrow-requests/{id}/cancel` - Cancel a borrow request
 
 ## 6. Wishlist
 
