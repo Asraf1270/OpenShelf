@@ -24,12 +24,14 @@ use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\Api\AuthApiController;
+use App\Http\Controllers\Api\AnnouncementApiController;
 use App\Http\Controllers\Api\BookApiController;
 use App\Http\Controllers\Api\BookSuggestController;
 use App\Http\Controllers\Api\BorrowRequestApiController;
 use App\Http\Controllers\Api\ProfileApiController;
 use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SettingsApiController;
+use App\Http\Controllers\Api\WishlistApiController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\EditBookController;
@@ -169,6 +171,14 @@ Route::post('/api/borrow-requests/{id}/cancel', [BorrowRequestApiController::cla
 Route::get('/api/borrowed/my', [BorrowRequestApiController::class, 'borrowedMy']);
 Route::post('/api/return-requests', [BorrowRequestApiController::class, 'storeReturnRequest']);
 Route::post('/api/return-requests/{id}/confirm', [BorrowRequestApiController::class, 'confirmReturnRequest']);
+
+Route::get('/api/wishlist', [WishlistApiController::class, 'index']);
+Route::post('/api/wishlist', [WishlistApiController::class, 'store']);
+Route::delete('/api/wishlist/{id}', [WishlistApiController::class, 'destroy']);
+
+Route::get('/api/announcements', [AnnouncementApiController::class, 'index']);
+Route::get('/api/announcements/{id}', [AnnouncementApiController::class, 'show']);
+Route::post('/api/announcements/{id}/read', [AnnouncementApiController::class, 'markRead']);
 
 Route::match(['get', 'post'], '/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
 Route::match(['get', 'post'], '/api/notifications', [NotificationApiController::class, 'index']);

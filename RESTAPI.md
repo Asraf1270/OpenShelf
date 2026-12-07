@@ -57,9 +57,9 @@ Legend:
 
 ## 6. Wishlist
 
-- [ ] `GET /api/wishlist` - Get wishlist items
-- [ ] `POST /api/wishlist` - Add a book to wishlist
-- [ ] `DELETE /api/wishlist/{id}` - Remove a book from wishlist
+- [x] `GET /api/wishlist` - Get wishlist items
+- [x] `POST /api/wishlist` - Add a book to wishlist
+- [x] `DELETE /api/wishlist/{id}` - Remove a book from wishlist
 
 ## 7. Notifications
 
@@ -71,9 +71,9 @@ Legend:
 
 ## 8. Announcements
 
-- [ ] `GET /api/announcements` - Get announcements list
-- [ ] `GET /api/announcements/{id}` - Get announcement detail
-- [ ] `POST /api/announcements/{id}/read` - Mark an announcement as read
+- [x] `GET /api/announcements` - Get announcements list
+- [x] `GET /api/announcements/{id}` - Get announcement detail
+- [x] `POST /api/announcements/{id}/read` - Mark an announcement as read
 
 ## 9. Support & Community
 
