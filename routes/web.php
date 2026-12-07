@@ -25,12 +25,14 @@ use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\AnnouncementApiController;
+use App\Http\Controllers\Api\AppMetaApiController;
 use App\Http\Controllers\Api\BookApiController;
 use App\Http\Controllers\Api\BookSuggestController;
 use App\Http\Controllers\Api\BorrowRequestApiController;
 use App\Http\Controllers\Api\ProfileApiController;
 use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SettingsApiController;
+use App\Http\Controllers\Api\SupportCommunityApiController;
 use App\Http\Controllers\Api\WishlistApiController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\ChangePasswordController;
@@ -179,6 +181,15 @@ Route::delete('/api/wishlist/{id}', [WishlistApiController::class, 'destroy']);
 Route::get('/api/announcements', [AnnouncementApiController::class, 'index']);
 Route::get('/api/announcements/{id}', [AnnouncementApiController::class, 'show']);
 Route::post('/api/announcements/{id}/read', [AnnouncementApiController::class, 'markRead']);
+
+Route::get('/api/home', [SupportCommunityApiController::class, 'home']);
+Route::get('/api/leaderboard', [SupportCommunityApiController::class, 'leaderboard']);
+Route::post('/api/contact-messages', [SupportCommunityApiController::class, 'storeContactMessage']);
+Route::post('/api/reports', [SupportCommunityApiController::class, 'storeReport']);
+Route::post('/api/support-us', [SupportCommunityApiController::class, 'storeSupportUs']);
+
+Route::get('/api/app-config', [AppMetaApiController::class, 'appConfig']);
+Route::get('/api/server-status', [AppMetaApiController::class, 'serverStatus']);
 
 Route::match(['get', 'post'], '/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
 Route::match(['get', 'post'], '/api/notifications', [NotificationApiController::class, 'index']);

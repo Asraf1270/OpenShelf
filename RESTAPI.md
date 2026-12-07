@@ -77,17 +77,17 @@ Legend:
 
 ## 9. Support & Community
 
-- [ ] `GET /api/home` - Get mobile home dashboard data
-- [ ] `GET /api/leaderboard` - Get leaderboard data
-- [ ] `POST /api/contact-messages` - Submit a contact message
-- [ ] `POST /api/reports` - Submit a report
-- [ ] `POST /api/support-us` - Submit a support/donation transaction
+- [x] `GET /api/home` - Get mobile home dashboard data
+- [x] `GET /api/leaderboard` - Get leaderboard data
+- [x] `POST /api/contact-messages` - Submit a contact message
+- [x] `POST /api/reports` - Submit a report
+- [x] `POST /api/support-us` - Submit a support/donation transaction
 
 ## 10. App Settings & Metadata
 
 - [x] `GET|POST /api/settings` - App settings payload and account actions
-- [ ] `GET /api/app-config` - Get version, theme, maintenance, and feature flags
-- [ ] `GET /api/server-status` - Check service health for the mobile app
+- [x] `GET /api/app-config` - Get version, theme, maintenance, and feature flags
+- [x] `GET /api/server-status` - Check service health for the mobile app
 
 ## 11. Optional Admin APIs
 
