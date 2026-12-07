@@ -110,22 +110,6 @@
         object-fit: cover;
     }
 
-    .tutorial-card-badge {
-        position: absolute;
-        top: 0.9rem;
-        right: 0.9rem;
-        padding: 0.3rem 0.7rem;
-        border-radius: 999px;
-        font-size: 0.72rem;
-        font-weight: 700;
-        background: #10b981;
-        color: #ffffff;
-    }
-
-    .tutorial-card.is-upcoming .tutorial-card-badge {
-        background: #64748b;
-    }
-
     .tutorial-card-body {
         display: flex;
         flex-direction: column;
@@ -210,7 +194,6 @@
             <article class="tutorial-card {{ $tutorial['active'] ? 'is-active' : 'is-upcoming' }}">
                 <div class="tutorial-card-preview">
                     <img src="{{ asset($tutorial['preview']) }}" alt="{{ $tutorial['title'] }}" loading="lazy">
-                    <span class="tutorial-card-badge">{{ $tutorial['badge'] }}</span>
                 </div>
                 <div class="tutorial-card-body">
                     <div class="tutorial-card-meta">

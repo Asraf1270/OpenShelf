@@ -76,6 +76,7 @@ Route::get('/guidelines', [StaticPageController::class, 'guidelines'])->name('gu
 Route::get('/tutorials', [TutorialController::class, 'index'])->name('tutorials.index');
 Route::get('/tutorials/sent-borrow-request', [TutorialController::class, 'sentBorrowRequest'])->name('tutorials.sent-borrow-request');
 Route::get('/tutorials/approve-borrow-request', [TutorialController::class, 'approveBorrowRequest'])->name('tutorials.approve-borrow-request');
+Route::get('/tutorials/return-borrowed-book', [TutorialController::class, 'returnBorrowedBook'])->name('tutorials.return-borrowed-book');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/report', [ReportController::class, 'show'])->name('report');
