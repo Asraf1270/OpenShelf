@@ -815,7 +815,7 @@
             <span>/</span>
             <a href="{{ route('tutorials.index') }}">How to Use</a>
             <span>/</span>
-            <span class="current">Send a Borrow Request</span>
+            <span class="current">{{ $guide['breadcrumbTitle'] }}</span>
         </nav>
 
         <button type="button" class="tut-edit-toggle" id="toggleArrowEditor" aria-pressed="false">
@@ -827,15 +827,13 @@
     <!-- Hero -->
     <header class="tut-hero">
         <span class="tut-hero-badge">
-            <i class="fas fa-book-open-reader"></i> How to Use • 5-Step Guide
+            <i class="{{ $guide['heroIcon'] }}"></i> {{ $guide['heroBadge'] }}
         </span>
-        <h1>How to Send a Borrow Request</h1>
-        <p class="tut-hero-lead">
-            Follow these 5 simple steps to find an available book on OpenShelf, send a borrow request to its owner, and coordinate pickup over WhatsApp.
-        </p>
+        <h1>{{ $guide['title'] }}</h1>
+        <p class="tut-hero-lead">{{ $guide['lead'] }}</p>
 
         <div class="tut-journey" aria-label="Tutorial step navigation">
-            @foreach ($steps as $index => $step)
+            @foreach ($steps as $step)
                 <a href="#{{ $step['id'] }}" class="tut-journey-pill">
                     <span class="tut-journey-num">{{ $step['number'] }}</span>
                     <span>{{ $step['shortTitle'] }}</span>
@@ -986,37 +984,25 @@
 
     <!-- Bottom Summary -->
     <section class="tut-summary-box">
-        <h2>What Happens Next?</h2>
-        <p class="tut-summary-sub">Once your borrow request is sent, here is how the rest of the handoff works:</p>
+        <h2>{{ $guide['summaryTitle'] }}</h2>
+        <p class="tut-summary-sub">{{ $guide['summarySubtitle'] }}</p>
 
         <div class="tut-next-grid">
-            <div class="tut-next-item">
-                <i class="fas fa-bell"></i>
-                <h3>1. Owner Gets Notified</h3>
-                <p>Your request appears in the owner's Incoming Requests tab with your selected duration and optional message.</p>
-            </div>
-            <div class="tut-next-item">
-                <i class="fab fa-whatsapp"></i>
-                <h3>2. Contact &amp; Pick Up</h3>
-                <p>Use the <strong>Contact</strong> button in your <strong>Sent</strong> tab to message the owner on WhatsApp and meet on campus to collect the book.</p>
-            </div>
-            <div class="tut-next-item">
-                <i class="fas fa-handshake"></i>
-                <h3>3. Read &amp; Return on Time</h3>
-                <p>Track your due date from <strong>My Borrowed</strong> and return the book in great condition when you are done.</p>
-            </div>
+            @foreach ($guide['summaryCards'] as $card)
+                <div class="tut-next-item">
+                    <i class="{{ $card['icon'] }}"></i>
+                    <h3>{{ $card['title'] }}</h3>
+                    <p>{{ $card['description'] }}</p>
+                </div>
+            @endforeach
         </div>
 
         <div class="tut-bottom-actions">
-            <a href="{{ route('books') }}" class="tut-btn-primary">
-                <i class="fas fa-book"></i> Browse Books Now
-            </a>
-            <a href="{{ route('requests.index') }}" class="tut-btn-secondary">
-                <i class="fas fa-paper-plane"></i> Go to Requests
-            </a>
-            <a href="{{ route('tutorials.index') }}" class="tut-btn-secondary">
-                <i class="fas fa-compass"></i> All How-to-Use Guides
-            </a>
+            @foreach ($guide['bottomActions'] as $action)
+                <a href="{{ $action['url'] }}" class="{{ $action['primary'] ? 'tut-btn-primary' : 'tut-btn-secondary' }}">
+                    <i class="{{ $action['icon'] }}"></i> {{ $action['label'] }}
+                </a>
+            @endforeach
         </div>
     </section>
 </div>
@@ -1025,7 +1011,7 @@
 @push('scripts')
 <script>
 (function () {
-    const STORAGE_KEY = 'openshelf_tutorial_arrows_sent_borrow_request_v1';
+    const STORAGE_KEY = @json($guide['storageKey']);
     const SCREEN_W = 258;
     const SCREEN_H = 560;
     const DEFAULT_STEP_ARROWS = @json(array_map(fn($s) => $s['arrows'], $steps));
@@ -1151,7 +1137,6 @@
             const geom = computeCurvePath(arrow);
             const isSelected = isEditing && selectedStep === stepIdx && selectedArrowIdx === arrowIdx;
 
-            // Arrowhead marker
             const marker = document.createElementNS(svgNS, 'marker');
             marker.setAttribute('id', markerId);
             marker.setAttribute('viewBox', '0 0 10 10');
@@ -1167,7 +1152,6 @@
             marker.appendChild(tip);
             defs.appendChild(marker);
 
-            // Pulse ring at tip
             if (arrow.pulse) {
                 const ring = document.createElementNS(svgNS, 'circle');
                 ring.setAttribute('cx', geom.x2.toFixed(1));
@@ -1188,7 +1172,6 @@
                 svg.appendChild(dot);
             }
 
-            // Crisp white halo under arrow for readability on any background
             const halo = document.createElementNS(svgNS, 'path');
             halo.setAttribute('d', geom.d);
             halo.setAttribute('fill', 'none');
@@ -1197,7 +1180,6 @@
             halo.setAttribute('stroke-linecap', 'round');
             svg.appendChild(halo);
 
-            // Main colored arrow path
             const path = document.createElementNS(svgNS, 'path');
             path.setAttribute('d', geom.d);
             path.setAttribute('fill', 'none');
@@ -1207,7 +1189,6 @@
             path.setAttribute('marker-end', `url(#${markerId})`);
             svg.appendChild(path);
 
-            // Optional floating label pill at tail
             const labelText = (arrow.label || '').trim();
             if (labelText !== '') {
                 const pill = document.createElement('span');
@@ -1225,7 +1206,6 @@
                 labelsLayer.appendChild(pill);
             }
 
-            // Interactive drag handles (tail + tip) for Edit Mode
             const tailHandle = document.createElement('div');
             tailHandle.className = 'arrow-handle is-tail' + (isSelected ? ' is-selected' : '');
             tailHandle.style.left = `${arrow.fromX}%`;
@@ -1244,7 +1224,6 @@
             attachDragHandle(tipHandle, stepIdx, arrowIdx, 'tip');
             handlesLayer.appendChild(tipHandle);
 
-            // Legend chip under step checklist
             const chip = document.createElement('span');
             chip.className = 'tut-legend-chip' + (isSelected ? ' is-selected' : '');
             const dot = document.createElement('span');
@@ -1403,7 +1382,6 @@
         showStatus('Arrow added');
     }
 
-    // Click-and-drag directly on a phone screen in edit mode to draw a new arrow
     document.querySelectorAll('[data-screen-step]').forEach((screenEl) => {
         screenEl.addEventListener('pointerdown', (e) => {
             if (!isEditing) return;
@@ -1578,7 +1556,6 @@
         copyText(toPhpLiteral(stepArrows, 0), 'Copied PHP array!');
     });
 
-    // Support opening directly in edit mode via ?edit=1 or ?edit=arrows
     const params = new URLSearchParams(window.location.search);
     if (params.get('edit') === '1' || params.get('edit') === 'arrows') {
         setEditMode(true);

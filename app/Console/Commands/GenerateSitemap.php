@@ -44,6 +44,7 @@ class GenerateSitemap extends Command
             ['url' => '/guidelines', 'priority' => 0.3, 'freq' => Url::CHANGE_FREQUENCY_MONTHLY],
             ['url' => '/tutorials', 'priority' => 0.7, 'freq' => Url::CHANGE_FREQUENCY_WEEKLY],
             ['url' => '/tutorials/sent-borrow-request', 'priority' => 0.7, 'freq' => Url::CHANGE_FREQUENCY_MONTHLY],
+            ['url' => '/tutorials/approve-borrow-request', 'priority' => 0.7, 'freq' => Url::CHANGE_FREQUENCY_MONTHLY],
             ['url' => '/announcements', 'priority' => 0.6, 'freq' => Url::CHANGE_FREQUENCY_WEEKLY],
             ['url' => '/support-us', 'priority' => 0.5, 'freq' => Url::CHANGE_FREQUENCY_MONTHLY],
         ];
