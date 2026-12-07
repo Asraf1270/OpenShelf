@@ -224,6 +224,9 @@
         <a href="{{ route('support-us') }}" class="mobile-nav-link mobile-nav-support {{ request()->routeIs('support-us') ? 'active' : '' }}">
             <i class="fas fa-heart"></i> Support Us
         </a>
+        <a href="{{ route('tutorials.index') }}" class="mobile-nav-link {{ request()->routeIs('tutorials.*') ? 'active' : '' }}">
+            <i class="fas fa-compass"></i> How to Use
+        </a>
         <a href="{{ route('faq') }}" class="mobile-nav-link {{ request()->routeIs('faq') ? 'active' : '' }}">
             <i class="fas fa-question-circle"></i> FAQ
         </a>
