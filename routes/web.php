@@ -23,10 +23,17 @@ use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PwaController;
+use App\Http\Controllers\Api\AuthApiController;
+use App\Http\Controllers\Api\AnnouncementApiController;
+use App\Http\Controllers\Api\AppMetaApiController;
 use App\Http\Controllers\Api\BookApiController;
 use App\Http\Controllers\Api\BookSuggestController;
+use App\Http\Controllers\Api\BorrowRequestApiController;
+use App\Http\Controllers\Api\ProfileApiController;
 use App\Http\Controllers\Api\NotificationApiController;
 use App\Http\Controllers\Api\SettingsApiController;
+use App\Http\Controllers\Api\SupportCommunityApiController;
+use App\Http\Controllers\Api\WishlistApiController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\ChangePasswordController;
 use App\Http\Controllers\EditBookController;
@@ -44,6 +51,7 @@ use App\Http\Controllers\RequestsController;
 use App\Http\Controllers\ReturnBookController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SupportUsController;
+use App\Http\Controllers\TutorialController;
 use App\Http\Controllers\Admin\AdminSupportUsController;
 use App\Http\Controllers\Admin\AdminTransactionsController;
 use Illuminate\Support\Facades\Route;
@@ -65,6 +73,10 @@ Route::get('/about', [StaticPageController::class, 'about'])->name('about');
 Route::get('/terms', [StaticPageController::class, 'terms'])->name('terms');
 Route::get('/privacy', [StaticPageController::class, 'privacy'])->name('privacy');
 Route::get('/guidelines', [StaticPageController::class, 'guidelines'])->name('guidelines');
+Route::get('/tutorials', [TutorialController::class, 'index'])->name('tutorials.index');
+Route::get('/tutorials/sent-borrow-request', [TutorialController::class, 'sentBorrowRequest'])->name('tutorials.sent-borrow-request');
+Route::get('/tutorials/approve-borrow-request', [TutorialController::class, 'approveBorrowRequest'])->name('tutorials.approve-borrow-request');
+Route::get('/tutorials/return-borrowed-book', [TutorialController::class, 'returnBorrowedBook'])->name('tutorials.return-borrowed-book');
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/report', [ReportController::class, 'show'])->name('report');
@@ -125,6 +137,12 @@ Route::get('/settings/change-password', [ChangePasswordController::class, 'show'
 Route::post('/settings/change-password', [ChangePasswordController::class, 'update'])->name('settings.change-password.update');
 Route::match(['get', 'post'], '/api/settings', [SettingsApiController::class, 'handle']);
 
+Route::get('/api/profile/me', [ProfileApiController::class, 'me']);
+Route::get('/api/profile/{id}', [ProfileApiController::class, 'show']);
+Route::put('/api/profile/me', [ProfileApiController::class, 'update']);
+Route::post('/api/profile/me/avatar', [ProfileApiController::class, 'updateAvatar']);
+Route::post('/api/profile/me/password', [ProfileApiController::class, 'updatePassword']);
+
 Route::get('/add-book', [AddBookController::class, 'create'])->name('books.create');
 Route::post('/add-book', [AddBookController::class, 'store'])->name('books.store');
 
@@ -134,6 +152,14 @@ Route::post('/edit-book', [EditBookController::class, 'update'])->name('books.up
 Route::get('/books', [BooksController::class, 'index'])->name('books');
 Route::get('/api/books', [BookApiController::class, 'index']);
 Route::get('/api/books/suggest', BookSuggestController::class);
+Route::get('/api/books/newest', [BookApiController::class, 'newest']);
+Route::get('/api/books/available', [BookApiController::class, 'available']);
+Route::get('/api/books/my', [BookApiController::class, 'my']);
+Route::get('/api/categories', [BookApiController::class, 'categoriesList']);
+Route::get('/api/books/{id}', [BookApiController::class, 'show']);
+Route::post('/api/books', [BookApiController::class, 'store']);
+Route::put('/api/books/{id}', [BookApiController::class, 'update']);
+Route::delete('/api/books/{id}', [BookApiController::class, 'destroy']);
 Route::match(['get', 'post'], '/book', [BookController::class, 'show'])->name('book.show');
 
 Route::match(['get', 'post'], '/borrow-request', [BorrowRequestPageController::class, 'show'])->name('borrow-request');
@@ -143,8 +169,47 @@ Route::match(['get', 'post'], '/confirm-return', [ConfirmReturnController::class
 
 Route::match(['get', 'post'], '/requests', [RequestsController::class, 'index'])->name('requests.index');
 
+Route::post('/api/borrow-requests', [BorrowRequestApiController::class, 'store']);
+Route::get('/api/borrow-requests/my', [BorrowRequestApiController::class, 'my']);
+Route::get('/api/borrow-requests/incoming', [BorrowRequestApiController::class, 'incoming']);
+Route::post('/api/borrow-requests/{id}/approve', [BorrowRequestApiController::class, 'approve']);
+Route::post('/api/borrow-requests/{id}/reject', [BorrowRequestApiController::class, 'reject']);
+Route::post('/api/borrow-requests/{id}/cancel', [BorrowRequestApiController::class, 'cancel']);
+Route::get('/api/borrowed/my', [BorrowRequestApiController::class, 'borrowedMy']);
+Route::post('/api/return-requests', [BorrowRequestApiController::class, 'storeReturnRequest']);
+Route::post('/api/return-requests/{id}/confirm', [BorrowRequestApiController::class, 'confirmReturnRequest']);
+
+Route::get('/api/wishlist', [WishlistApiController::class, 'index']);
+Route::post('/api/wishlist', [WishlistApiController::class, 'store']);
+Route::delete('/api/wishlist/{id}', [WishlistApiController::class, 'destroy']);
+
+Route::get('/api/announcements', [AnnouncementApiController::class, 'index']);
+Route::get('/api/announcements/{id}', [AnnouncementApiController::class, 'show']);
+Route::post('/api/announcements/{id}/read', [AnnouncementApiController::class, 'markRead']);
+
+Route::get('/api/home', [SupportCommunityApiController::class, 'home']);
+Route::get('/api/leaderboard', [SupportCommunityApiController::class, 'leaderboard']);
+Route::post('/api/contact-messages', [SupportCommunityApiController::class, 'storeContactMessage']);
+Route::post('/api/reports', [SupportCommunityApiController::class, 'storeReport']);
+Route::post('/api/support-us', [SupportCommunityApiController::class, 'storeSupportUs']);
+
+Route::get('/api/app-config', [AppMetaApiController::class, 'appConfig']);
+Route::get('/api/server-status', [AppMetaApiController::class, 'serverStatus']);
+
 Route::match(['get', 'post'], '/notifications', [NotificationsController::class, 'index'])->name('notifications.index');
 Route::match(['get', 'post'], '/api/notifications', [NotificationApiController::class, 'index']);
+
+// ========================================
+// Authentication API (Mobile REST API)
+// ========================================
+Route::prefix('api/auth')->group(function () {
+    Route::post('/register', [AuthApiController::class, 'register']);
+    Route::post('/login', [AuthApiController::class, 'login']);
+    Route::post('/logout', [AuthApiController::class, 'logout']);
+    Route::post('/forgot-password', [AuthApiController::class, 'forgotPassword']);
+    Route::post('/reset-password', [AuthApiController::class, 'resetPassword']);
+    Route::post('/verify-otp', [AuthApiController::class, 'verifyOtp']);
+});
 
 Route::get('/announcements', [AnnouncementsController::class, 'index'])->name('announcements.index');
 

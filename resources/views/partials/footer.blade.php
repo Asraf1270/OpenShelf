@@ -34,6 +34,7 @@
                 </h3>
                 <div class="footer-accordion-content">
                     <ul class="footer-links">
+                        <li><a href="{{ route('tutorials.index') }}"><i class="fas fa-chevron-right"></i> ব্যবহারের নির্দেশিকা</a></li>
                         <li><a href="{{ route('faq') }}"><i class="fas fa-chevron-right"></i> প্রায়শই জিজ্ঞাসিত প্রশ্ন</a></li>
                         <li><a href="{{ route('guidelines') }}"><i class="fas fa-chevron-right"></i> সম্প্রদায়ের নির্দেশিকা</a></li>
                         <li><a href="{{ route('terms') }}"><i class="fas fa-chevron-right"></i> সেবার শর্তাবলী</a></li>

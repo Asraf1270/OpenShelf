@@ -10,6 +10,12 @@
         </div>
 
         <div class="help-support-grid">
+            <a href="{{ route('tutorials.index') }}" class="help-support-tile">
+                <i class="fas fa-compass"></i>
+                <span>How to Use (Tutorials)</span>
+                <small>Step-by-step visual guides for borrowing &amp; sharing books</small>
+            </a>
+
             <a href="{{ route('faq') }}" class="help-support-tile">
                 <i class="fas fa-circle-question"></i>
                 <span>FAQs</span>
