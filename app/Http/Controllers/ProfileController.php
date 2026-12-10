@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Book;
 use App\Models\BorrowRequest;
+use App\Models\SellBook;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -28,11 +29,23 @@ class ProfileController extends Controller
 
         $isOwnProfile = $request->session()->get('user_id') === $viewUserId;
 
+        $sellBooksQuery = SellBook::query()
+            ->with('activeRequest')
+            ->where('owner_id', $viewUserId)
+            ->orderByDesc('created_at');
+
+        if (! $isOwnProfile) {
+            $sellBooksQuery->where('status', 'available');
+        }
+
+        $sellBooks = $sellBooksQuery->get();
+
         return view('profile', [
             'seoTitle' => $user->name . ' - OpenShelf Profile',
             'seoDesc' => 'View ' . $user->name . '\'s book collection on OpenShelf.',
             'user' => $user,
             'ownedBooks' => $ownedBooks,
+            'sellBooks' => $sellBooks,
             'borrowedBooks' => $borrowProfileData['borrowed'],
             'lentBooks' => $borrowProfileData['lent'],
             'stats' => [

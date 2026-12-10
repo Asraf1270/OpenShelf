@@ -43,6 +43,21 @@ class User extends Authenticatable
         return $this->hasMany(Book::class, 'owner_id');
     }
 
+    public function sellBooks()
+    {
+        return $this->hasMany(SellBook::class, 'owner_id');
+    }
+
+    public function sellRequestsReceived()
+    {
+        return $this->hasMany(SellRequest::class, 'owner_id');
+    }
+
+    public function sellRequestsSent()
+    {
+        return $this->hasMany(SellRequest::class, 'buyer_id');
+    }
+
     public function getProfileImageUrlAttribute(): string
     {
         return ImageUrl::avatar($this->profile_pic);

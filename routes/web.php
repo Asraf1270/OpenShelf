@@ -49,6 +49,8 @@ use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RequestsController;
 use App\Http\Controllers\ReturnBookController;
+use App\Http\Controllers\SellBookController;
+use App\Http\Controllers\SellRequestController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SupportUsController;
 use App\Http\Controllers\TutorialController;
@@ -168,6 +170,24 @@ Route::match(['get', 'post'], '/return-book', [ReturnBookController::class, 'sho
 Route::match(['get', 'post'], '/confirm-return', [ConfirmReturnController::class, 'show'])->name('confirm-return');
 
 Route::match(['get', 'post'], '/requests', [RequestsController::class, 'index'])->name('requests.index');
+
+// ========================================
+// Sell Book Feature Routes
+// ========================================
+Route::get('/sell-books', [SellBookController::class, 'index'])->name('sell-books.index');
+Route::get('/sell-books/add', [SellBookController::class, 'create'])->name('sell-books.create');
+Route::post('/sell-books/add', [SellBookController::class, 'store'])->name('sell-books.store');
+Route::get('/sell-books/{id}', [SellBookController::class, 'show'])->name('sell-books.show');
+Route::get('/sell-books/{id}/edit', [SellBookController::class, 'edit'])->name('sell-books.edit');
+Route::post('/sell-books/{id}/edit', [SellBookController::class, 'update'])->name('sell-books.update');
+Route::post('/sell-books/{id}/delete', [SellBookController::class, 'destroy'])->name('sell-books.destroy');
+Route::get('/sell-books/{id}/request', [SellRequestController::class, 'requestForm'])->name('sell-books.request');
+Route::post('/sell-books/{id}/request', [SellRequestController::class, 'storeRequest'])->name('sell-books.request.store');
+
+Route::get('/sell-requests', [SellRequestController::class, 'index'])->name('sell-requests.index');
+Route::get('/sell-requests/{requestId}', [SellRequestController::class, 'show'])->name('sell-requests.show');
+Route::post('/sell-requests/{requestId}/cancel', [SellRequestController::class, 'cancel'])->name('sell-requests.cancel');
+Route::post('/sell-requests/{requestId}/complete', [SellRequestController::class, 'complete'])->name('sell-requests.complete');
 
 Route::post('/api/borrow-requests', [BorrowRequestApiController::class, 'store']);
 Route::get('/api/borrow-requests/my', [BorrowRequestApiController::class, 'my']);

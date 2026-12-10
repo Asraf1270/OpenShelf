@@ -33,6 +33,9 @@
             <a href="{{ route('books') }}" class="header-nav-link {{ request()->routeIs('books', 'book.show') ? 'active' : '' }}">
                 <i class="fas fa-book"></i> Books
             </a>
+            <a href="{{ route('sell-books.index') }}" class="header-nav-link {{ request()->routeIs('sell-books.*', 'sell-requests.*') ? 'active' : '' }}">
+                <i class="fas fa-tags"></i> Sell Book
+            </a>
             <a href="{{ route('announcements.index') }}" class="header-nav-link {{ request()->routeIs('announcements.*') ? 'active' : '' }}">
                 <i class="fas fa-bullhorn"></i> Announcements
             </a>
@@ -111,6 +114,8 @@
                         <a href="{{ route('settings') }}" class="dropdown-link"><i class="fas fa-cog"></i> Settings</a>
                         <a href="{{ route('my-borrowed') }}" class="dropdown-link"><i class="fas fa-book"></i> My Books</a>
                         <a href="{{ route('books.create') }}" class="dropdown-link"><i class="fas fa-plus"></i> Add Book</a>
+                        <a href="{{ route('sell-books.create') }}" class="dropdown-link"><i class="fas fa-tag"></i> Sell a Book</a>
+                        <a href="{{ route('sell-requests.index') }}" class="dropdown-link"><i class="fas fa-receipt"></i> Sell Requests</a>
                         <a href="{{ route('requests.index') }}" class="dropdown-link"><i class="fas fa-paper-plane"></i> Requests</a>
 
                         <div class="dropdown-divider"></div>
@@ -180,6 +185,9 @@
         <a href="{{ route('books') }}" class="mobile-nav-link {{ request()->routeIs('books', 'book.show') ? 'active' : '' }}">
             <i class="fas fa-book"></i> Browse Books
         </a>
+        <a href="{{ route('sell-books.index') }}" class="mobile-nav-link {{ request()->routeIs('sell-books.index', 'sell-books.show') ? 'active' : '' }}">
+            <i class="fas fa-tags"></i> Books for Sale
+        </a>
         <a href="{{ route('announcements.index') }}" class="mobile-nav-link {{ request()->routeIs('announcements.*') ? 'active' : '' }}">
             <i class="fas fa-bullhorn"></i> Announcements
         </a>
@@ -198,6 +206,12 @@
             <div class="mobile-nav-section-label">Management</div>
             <a href="{{ route('books.create') }}" class="mobile-nav-link desktop-only-nav-item {{ request()->routeIs('books.create') ? 'active' : '' }}">
                 <i class="fas fa-plus"></i> Add Book
+            </a>
+            <a href="{{ route('sell-books.create') }}" class="mobile-nav-link {{ request()->routeIs('sell-books.create') ? 'active' : '' }}">
+                <i class="fas fa-tag"></i> Sell a Book
+            </a>
+            <a href="{{ route('sell-requests.index') }}" class="mobile-nav-link {{ request()->routeIs('sell-requests.*') ? 'active' : '' }}">
+                <i class="fas fa-receipt"></i> Sell Requests
             </a>
             <a href="{{ route('requests.index') }}" class="mobile-nav-link desktop-only-nav-item {{ request()->routeIs('requests.*') ? 'active' : '' }}">
                 <i class="fas fa-paper-plane"></i> Requests

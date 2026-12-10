@@ -119,6 +119,9 @@ class NotificationService
             'account_approved' => 'fa-user-check',
             'account_rejected' => 'fa-user-times',
             'announcement' => 'fa-bullhorn',
+            'sell_request' => 'fa-shopping-bag',
+            'sell_request_cancelled' => 'fa-times-circle',
+            'sell_book_sold' => 'fa-check-circle',
             default => 'fa-bell',
         };
     }
@@ -126,9 +129,9 @@ class NotificationService
     public function colorFor(string $type): string
     {
         return match ($type) {
-            'borrow_request', 'new_comment', 'announcement' => '#2C3E50',
-            'request_approved', 'book_returned', 'return_confirmed', 'account_approved' => '#4C9F8A',
-            'request_rejected', 'book_overdue', 'return_rejected', 'account_rejected' => '#ef4444',
+            'borrow_request', 'new_comment', 'announcement', 'sell_request' => '#2C3E50',
+            'request_approved', 'book_returned', 'return_confirmed', 'account_approved', 'sell_book_sold' => '#4C9F8A',
+            'request_rejected', 'book_overdue', 'return_rejected', 'account_rejected', 'sell_request_cancelled' => '#ef4444',
             'return_reminder', 'return_pending', 'book_due_soon', 'new_review' => '#f59e0b',
             default => '#5A6C7D',
         };

@@ -114,20 +114,29 @@
 
         <div class="profile-actions-wrapper">
             @if ($isOwnProfile)
-                <div class="action-buttons-row">
+                <div class="action-buttons-row" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); max-width: 620px;">
                     <a href="{{ route('settings.edit-profile') }}" class="btn btn-profile-action add-btn" style="justify-content: center;">
                         <i class="fas fa-user-edit"></i> Edit Profile
                     </a>
                     <a href="/add-book/" class="btn btn-profile-action edit-btn" style="justify-content: center;">
                         <i class="fas fa-plus-circle"></i> Add Book
                     </a>
+                    <a href="{{ route('sell-books.create') }}" class="btn btn-profile-action edit-btn" style="justify-content: center; background: #0d9488;">
+                        <i class="fas fa-tag"></i> Sell Book
+                    </a>
+                </div>
+                <div style="margin-top: 0.25rem;">
+                    <a href="{{ route('sell-requests.index') }}" style="font-size: 0.85rem; font-weight: 700; color: var(--profile-primary); text-decoration: none;">
+                        <i class="fas fa-receipt"></i> Manage Sell Requests &amp; Listings
+                    </a>
                 </div>
             @endif
         </div>
     </div>
 
-    <div class="profile-tabs" @if (! $showSensitiveInfo) style="max-width: 200px; margin: 3rem auto 2rem;" @endif>
+    <div class="profile-tabs" @if (! $showSensitiveInfo) style="max-width: 340px; margin: 3rem auto 2rem;" @else style="max-width: 560px;" @endif>
         <button class="tab-btn active" onclick="switchTab(event, 'owned')">Books Owned</button>
+        <button class="tab-btn" onclick="switchTab(event, 'for-sale')">For Sale ({{ $sellBooks->count() }})</button>
         @if ($showSensitiveInfo)
             <button class="tab-btn" onclick="switchTab(event, 'borrowed')">Borrowed</button>
             <button class="tab-btn" onclick="switchTab(event, 'lent')">Lent</button>
@@ -146,6 +155,51 @@
             </div>
             <div id="mobile-view-wrapper" class="show-on-mobile">
                 <x-book-card-list :books="$ownedBooks" :showOwner="false" />
+            </div>
+        @endif
+    </div>
+
+    <div id="for-sale" class="tab-content">
+        @if ($sellBooks->isEmpty())
+            <div style="text-align: center; padding: 4rem 2rem; background: rgba(255,255,255,0.5); border-radius: var(--radius-xl);">
+                <i class="fas fa-tags" style="font-size: 3rem; color: var(--gray-300); margin-bottom: 1rem;"></i>
+                <p>No books listed for sale.</p>
+                @if ($isOwnProfile)
+                    <a href="{{ route('sell-books.create') }}" class="btn btn-profile-action edit-btn" style="margin-top: 1rem; text-decoration: none;">
+                        <i class="fas fa-tag"></i> Add Book for Selling
+                    </a>
+                @endif
+            </div>
+        @else
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem;">
+                @foreach ($sellBooks as $sBook)
+                    <div style="background: var(--profile-card-bg); border: 1px solid var(--profile-item-border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;">
+                        <a href="{{ route('sell-books.show', ['id' => $sBook->id]) }}" style="display: block; aspect-ratio: 2/3; overflow: hidden; position: relative;">
+                            <img src="{{ $sBook->cover_url }}" alt="{{ $sBook->title }}" style="width: 100%; height: 100%; object-fit: cover;">
+                            <span style="position: absolute; top: 0.6rem; right: 0.6rem; background: {{ $sBook->status === 'available' ? '#10b981' : ($sBook->status === 'locked' ? '#f59e0b' : '#3b82f6') }}; color: #fff; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700;">
+                                {{ ucfirst($sBook->status) }}
+                            </span>
+                        </a>
+                        <div style="padding: 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1;">
+                            <a href="{{ route('sell-books.show', ['id' => $sBook->id]) }}" style="font-weight: 700; color: inherit; text-decoration: none;">{{ $sBook->title }}</a>
+                            <div style="font-size: 0.85rem; color: var(--gray-500);">by {{ $sBook->author }}</div>
+                            <div style="font-weight: 800; color: #059669; font-size: 1.05rem;">
+                                ৳{{ number_format((float) $sBook->final_price, 0) }}
+                                @if ($sBook->hasDiscount())
+                                    <span style="text-decoration: line-through; color: #94a3b8; font-weight: 400; font-size: 0.85rem;">৳{{ number_format((float) $sBook->price, 0) }}</span>
+                                @endif
+                            </div>
+                            <div style="margin-top: auto; padding-top: 0.5rem; display: flex; gap: 0.5rem;">
+                                @if ($isOwnProfile && $sBook->status === 'available')
+                                    <a href="{{ route('sell-books.edit', ['id' => $sBook->id]) }}" class="btn btn-sm btn-outline" style="flex: 1; text-align: center;">Edit</a>
+                                @elseif ($isOwnProfile && $sBook->status === 'locked' && $sBook->activeRequest)
+                                    <a href="{{ route('sell-requests.show', ['requestId' => $sBook->activeRequest->id]) }}" class="btn btn-sm btn-primary" style="flex: 1; text-align: center;">Buyer Info</a>
+                                @endif
+                                <a href="{{ route('sell-books.show', ['id' => $sBook->id]) }}" class="btn btn-sm btn-primary" style="flex: 1; text-align: center;">View</a>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         @endif
     </div>
