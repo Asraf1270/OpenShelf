@@ -5,15 +5,18 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\User;
 use App\Services\BookCoverService;
+use App\Services\CategoryService;
 use App\Services\ProfileImageService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class EditBookController extends Controller
 {
     public function __construct(
         private BookCoverService $bookCoverService,
         private ProfileImageService $profileImageService,
+        private CategoryService $categoryService,
     ) {
     }
 
@@ -54,7 +57,7 @@ class EditBookController extends Controller
             'seoDesc' => 'Update your book details on OpenShelf.',
             'book' => $book,
             'user' => $user,
-            'categories' => $this->categories(),
+            'categories' => $this->categories($book->category),
             'conditions' => $this->conditions(),
             'coverThumbUrl' => $book->cover_url,
             'avatarUrl' => $user?->profile_image_url ?? asset('images/avatars/default.jpg'),
@@ -93,7 +96,7 @@ class EditBookController extends Controller
             'title' => ['required', 'string', 'min:2', 'max:200'],
             'author' => ['required', 'string', 'min:2', 'max:100'],
             'description' => ['nullable', 'string', 'min:20', 'max:5000'],
-            'category' => ['required', 'string', 'in:' . implode(',', $this->categories())],
+            'category' => ['required', 'string', Rule::in($this->categories($book->category))],
             'condition' => ['required', 'string', 'in:' . implode(',', array_keys($this->conditions()))],
             'cover_image' => ['nullable', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:10240'],
             'user_profile_pic' => ['nullable', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:5120'],
@@ -176,23 +179,9 @@ class EditBookController extends Controller
             ->with('success', 'Book updated successfully!');
     }
 
-    private function categories(): array
+    private function categories(?string $currentCategory = null): array
     {
-        return [
-            'Fiction',
-            'Self Development',
-            'Science',
-            'Religion',
-            'Islamic',
-            'Technology',
-            'Business',
-            'Health',
-            'Arts',
-            'Education',
-            'History',
-            'Biography',
-            'Law',
-        ];
+        return $this->categoryService->getEditableCategories($currentCategory);
     }
 
     private function conditions(): array

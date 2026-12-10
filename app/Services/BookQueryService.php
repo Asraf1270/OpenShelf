@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\DB;
 
 class BookQueryService
 {
+    public function __construct(private ?CategoryService $categoryService = null)
+    {
+        $this->categoryService ??= app(CategoryService::class);
+    }
+
     public function getBooks(
         string $search = '',
         array $selectedCategories = [],
@@ -141,13 +146,7 @@ class BookQueryService
 
     public function getCategories(): array
     {
-        return Book::query()
-            ->whereNotNull('category')
-            ->where('category', '!=', '')
-            ->distinct()
-            ->orderBy('category')
-            ->pluck('category')
-            ->all();
+        return $this->categoryService->getActiveNames();
     }
 
     public function getRelatedBooks(string $category, string $excludeId, int $limit = 4): Collection

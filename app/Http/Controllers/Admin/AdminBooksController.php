@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Models\Book;
+use App\Services\CategoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -134,12 +135,17 @@ class AdminBooksController extends AdminController
             'category' => $category,
             'search' => $search,
             'books' => $books,
-            'categories' => Book::query()
-                ->whereNotNull('category')
-                ->where('category', '!=', '')
-                ->orderBy('category')
-                ->distinct()
-                ->pluck('category'),
+            'categories' => collect(app(CategoryService::class)->getAllNames())
+                ->merge(
+                    Book::query()
+                        ->whereNotNull('category')
+                        ->where('category', '!=', '')
+                        ->orderBy('category')
+                        ->distinct()
+                        ->pluck('category')
+                )
+                ->unique()
+                ->values(),
             'totalBooks' => Book::query()->count(),
             'availableBooks' => Book::query()->where('status', 'available')->count(),
             'borrowedBooks' => Book::query()->where('status', 'borrowed')->count(),

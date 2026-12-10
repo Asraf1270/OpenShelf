@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\CategoryService;
 use App\Support\ImageUrl;
 use Illuminate\Database\Eloquent\Model;
 
@@ -22,23 +23,9 @@ class SellBook extends Model
         'sold_at' => 'datetime',
     ];
 
-    public static function categories(): array
+    public static function categories(?string $currentCategory = null): array
     {
-        return [
-            'Fiction',
-            'Self Development',
-            'Science',
-            'Religion',
-            'Islamic',
-            'Technology',
-            'Business',
-            'Health',
-            'Arts',
-            'Education',
-            'History',
-            'Biography',
-            'Law',
-        ];
+        return app(CategoryService::class)->getEditableCategories($currentCategory);
     }
 
     public static function conditions(): array

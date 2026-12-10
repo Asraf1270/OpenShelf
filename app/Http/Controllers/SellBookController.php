@@ -8,6 +8,7 @@ use App\Services\SellBookService;
 use App\Support\Markdown;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class SellBookController extends Controller
 {
@@ -200,7 +201,7 @@ class SellBookController extends Controller
             'seoTitle' => 'Edit Sell Listing - OpenShelf',
             'seoDesc' => 'Update book details, price, or discount for your listing.',
             'sellBook' => $book,
-            'categories' => SellBook::categories(),
+            'categories' => SellBook::categories($book->category),
             'conditions' => SellBook::conditions(),
         ]);
     }
@@ -233,7 +234,7 @@ class SellBookController extends Controller
                 ->with('error', 'You can only edit this listing when it is available.');
         }
 
-        $validator = $this->makeBookValidator($request, isCreate: false);
+        $validator = $this->makeBookValidator($request, isCreate: false, currentCategory: $book->category);
 
         if ($validator->fails()) {
             return back()->withInput()->withErrors($validator);
@@ -287,7 +288,7 @@ class SellBookController extends Controller
             ->with('success', 'Listing deleted successfully.');
     }
 
-    private function makeBookValidator(Request $request, bool $isCreate)
+    private function makeBookValidator(Request $request, bool $isCreate, ?string $currentCategory = null)
     {
         $coverRule = $isCreate
             ? ['required', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:10240']
@@ -298,7 +299,7 @@ class SellBookController extends Controller
             'title' => ['required', 'string', 'min:2', 'max:200'],
             'author' => ['required', 'string', 'min:2', 'max:100'],
             'condition' => ['required', 'string', 'in:' . implode(',', array_keys(SellBook::conditions()))],
-            'category' => ['required', 'string', 'in:' . implode(',', SellBook::categories())],
+            'category' => ['required', 'string', Rule::in(SellBook::categories($currentCategory))],
             'price' => ['required', 'numeric', 'min:1', 'max:100000'],
             'discount_type' => ['nullable', 'string', 'in:none,percent,flat'],
             'discount_value' => ['nullable', 'numeric', 'min:0'],

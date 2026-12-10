@@ -9,16 +9,19 @@ use App\Models\User;
 use App\Models\Wishlist;
 use App\Services\BookCoverService;
 use App\Services\BookQueryService;
+use App\Services\CategoryService;
 use App\Support\Markdown;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class BookApiController extends Controller
 {
     public function __construct(
         private BookQueryService $bookQueryService,
         private BookCoverService $bookCoverService,
+        private CategoryService $categoryService,
     ) {
     }
 
@@ -97,7 +100,7 @@ class BookApiController extends Controller
             'title' => ['required', 'string', 'min:2', 'max:200'],
             'author' => ['required', 'string', 'min:2', 'max:100'],
             'description' => ['nullable', 'string', 'min:20', 'max:5000'],
-            'category' => ['required', 'string', 'in:' . implode(',', $this->bookCategories())],
+            'category' => ['required', 'string', Rule::in($this->bookCategories())],
             'condition' => ['required', 'string', 'in:' . implode(',', array_keys($this->bookConditions()))],
             'cover_image' => ['required', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:10240'],
             'isbn' => ['nullable', 'string', 'max:20'],
@@ -209,7 +212,7 @@ class BookApiController extends Controller
             'title' => ['required', 'string', 'min:2', 'max:200'],
             'author' => ['required', 'string', 'min:2', 'max:100'],
             'description' => ['nullable', 'string', 'min:20', 'max:5000'],
-            'category' => ['required', 'string', 'in:' . implode(',', $this->bookCategories())],
+            'category' => ['required', 'string', Rule::in($this->bookCategories($book->category))],
             'condition' => ['required', 'string', 'in:' . implode(',', array_keys($this->bookConditions()))],
             'cover_image' => ['nullable', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:10240'],
             'isbn' => ['nullable', 'string', 'max:20'],
@@ -454,23 +457,9 @@ class BookApiController extends Controller
         return $this->bookQueryService->formatOwnerForApi($owner);
     }
 
-    private function bookCategories(): array
+    private function bookCategories(?string $currentCategory = null): array
     {
-        return [
-            'Fiction',
-            'Self Development',
-            'Science',
-            'Religion',
-            'Islamic',
-            'Technology',
-            'Business',
-            'Health',
-            'Arts',
-            'Education',
-            'History',
-            'Biography',
-            'Law',
-        ];
+        return $this->categoryService->getEditableCategories($currentCategory);
     }
 
     private function bookConditions(): array

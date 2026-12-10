@@ -5,13 +5,17 @@ namespace App\Http\Controllers;
 use App\Models\Book;
 use App\Models\User;
 use App\Services\BookCoverService;
+use App\Services\CategoryService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 
 class AddBookController extends Controller
 {
-    public function __construct(private BookCoverService $bookCoverService)
-    {
+    public function __construct(
+        private BookCoverService $bookCoverService,
+        private CategoryService $categoryService,
+    ) {
     }
 
     public function create(Request $request)
@@ -53,7 +57,7 @@ class AddBookController extends Controller
             'title' => ['required', 'string', 'min:2', 'max:200'],
             'author' => ['required', 'string', 'min:2', 'max:100'],
             'description' => ['nullable', 'string', 'min:20', 'max:5000'],
-            'category' => ['required', 'string', 'in:' . implode(',', $this->categories())],
+            'category' => ['required', 'string', Rule::in($this->categories())],
             'condition' => ['required', 'string', 'in:' . implode(',', array_keys($this->conditions()))],
             'cover_image' => ['required', 'file', 'image', 'mimes:jpeg,png,gif,webp', 'max:10240'],
             'isbn' => ['nullable', 'string', 'max:20'],
@@ -141,21 +145,7 @@ class AddBookController extends Controller
 
     private function categories(): array
     {
-        return [
-            'Fiction',
-            'Self Development',
-            'Science',
-            'Religion',
-            'Islamic',
-            'Technology',
-            'Business',
-            'Health',
-            'Arts',
-            'Education',
-            'History',
-            'Biography',
-            'Law',
-        ];
+        return $this->categoryService->getActiveNames();
     }
 
     private function conditions(): array
